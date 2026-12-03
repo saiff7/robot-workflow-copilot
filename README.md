@@ -1,3 +1,11 @@
+# Robot Workflow Copilot
+
+**Robots can't run instructions written the way people talk. Robot Workflow Copilot turns a sentence like "pick the blue box from shelf A and retry if it's missing" into a validated workflow graph with a declared recovery path for every failure, simulates it, and logs every step. Result: 46 passing tests and a live demo on Azure.**
+
+![Execution trace: an injected object_missing failure routes to the rescan recovery node and the workflow completes](docs/images/execution-trace.png)
+
+*An injected `object_missing` failure is routed to its recovery node, retried, and the workflow still completes, all recorded as queryable events.*
+
 ## Live Deployment
 
 This project is deployed on **Azure Container Apps** (serverless, scale-to-zero) so it can be tried without cloning or running Docker locally:
@@ -5,8 +13,6 @@ This project is deployed on **Azure Container Apps** (serverless, scale-to-zero)
 **[robot-workflow-copilot.lemonocean-7e650d54.westus.azurecontainerapps.io](https://robot-workflow-copilot.lemonocean-7e650d54.westus.azurecontainerapps.io/)**
 
 The container image is built for `linux/amd64`, pushed to a private Azure Container Registry, and served through a Container Apps environment with `min-replicas: 0` — it deprovisions fully when idle and cold-starts on the next request, so there's no standing compute cost between demos.
-
-# Robot Workflow Copilot
 
 An independent prototype exploring how natural-language manufacturing instructions could be transformed into structured, validated, and observable robotic workflows.
 
